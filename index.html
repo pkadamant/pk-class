@@ -3,279 +3,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PK CLASS - Booking & Calculator</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>PK CLASS - Dance Studio Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary: #FFB800; --dark: #121212; --line: #06C755; --white: #ffffff; --soft-bg: #f8f8f8; --purple: #5e2d89;
+            --primary: #FFB800; --dark: #1a1a1a; --line: #06C755; --white: #ffffff; 
+            --soft-bg: #f5f7fa; --gray: #718096; --pp-blue: #003d6b; --sale: #ff4757;
+            --yt: #FF0000; --tt: #000000; --ig: #E4405F; --fb: #1877F2;
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
-        body { background-color: var(--soft-bg); color: var(--dark); padding-bottom: 50px; padding-top: 20px; }
-        .container { max-width: 800px; margin: 0 auto; padding: 0 12px; }
+        body { background-color: var(--soft-bg); color: var(--dark); padding-bottom: 50px; line-height: 1.6; }
 
-        .promo-banner { background: var(--dark); color: var(--white); text-align: center; padding: 15px; border-radius: 15px; margin-bottom: 20px; border: 1px solid var(--primary); }
-        .timer { display: flex; justify-content: center; gap: 8px; font-size: 1.1rem; margin-top: 5px; font-weight: bold; color: var(--primary); }
+        /* Countdown Banner */
+        .countdown-banner { 
+            background: var(--dark); color: var(--white); text-align: center; 
+            padding: 15px; border-bottom: 4px solid var(--primary);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .timer-display { display: flex; justify-content: center; gap: 10px; margin-top: 5px; }
+        .timer-block { background: rgba(255,255,255,0.1); padding: 5px 8px; border-radius: 8px; min-width: 50px; }
+        .timer-num { display: block; font-size: 1.2rem; font-weight: 700; }
+        .timer-unit { font-size: 0.6rem; color: #a0aec0; }
+
+        .container { max-width: 600px; margin: 0 auto; padding: 20px 15px; }
+
+        .hero-mini {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=2069&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            height: 120px; border-radius: 20px; margin-bottom: 25px;
+            display: flex; align-items: center; justify-content: center; color: white;
+        }
+        .hero-mini h1 { font-weight: 800; font-size: 1.8rem; letter-spacing: 2px; }
+
+        .step-badge { background: var(--primary); color: var(--dark); padding: 4px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; margin-bottom: 12px; display: inline-block; }
+
+        .card { background: var(--white); border-radius: 20px; padding: 25px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .card-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 1.2rem; font-weight: 700; }
+
+        select, input { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid #edf2f7; margin-bottom: 15px; font-size: 1rem; outline: none; }
         
-        /* Reassurance Section */
-        .reassurance-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; text-align: center; margin-bottom: 25px; }
-        .reassurance-item { background: var(--white); padding: 15px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
-        .reassurance-item i { font-size: 2.2rem; color: var(--line); margin-bottom: 10px; }
-        .reassurance-item h4 { font-size: 1rem; font-weight: 600; color: var(--dark); margin: 0; }
-        .reassurance-item p { font-size: 0.8rem; color: #666; margin-top: 5px; }
+        .price-level-container { display: flex; flex-direction: column; gap: 10px; }
+        .level-option { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-radius: 15px; border: 2px solid #edf2f7; cursor: pointer; transition: 0.3s; position: relative; }
+        .level-option.active { border-color: var(--primary); background: #fffcf0; transform: translateY(-2px); }
+        .badge-hot { background: var(--sale); color: white; font-size: 0.65rem; padding: 3px 8px; border-radius: 5px; position: absolute; top: -10px; right: 10px; font-weight: bold; }
 
-        .card { background: var(--white); border-radius: 18px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .card-title { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-size: 1.2rem; font-weight: 600; }
-        .card-title i { color: var(--primary); }
+        .bill-summary { background: #f8fafc; border-radius: 15px; padding: 20px; border: 1px dashed #cbd5e0; margin: 15px 0; }
+        .bill-row { display: flex; justify-content: space-between; padding: 5px 0; }
+        .bill-total { border-top: 2px solid #cbd5e0; margin-top: 10px; padding-top: 10px; font-weight: 800; font-size: 1.2rem; }
 
-        .calc-area { background: #fdfdfd; border-radius: 15px; }
-        select, input[type="number"] { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px; font-size: 1rem; }
+        .result-box { background: var(--dark); color: white; padding: 25px; border-radius: 20px; text-align: center; border-top: 5px solid var(--primary); }
+        .price-big { font-size: 3rem; font-weight: 800; color: var(--primary); display: block; }
         
-        /* Member Summary Table */
-        .price-summary-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 0.9rem; }
-        .price-summary-table td { padding: 8px; border-bottom: 1px solid #eee; }
-        .price-summary-table .label { color: #666; }
-        .price-summary-table .val { text-align: right; font-weight: 600; }
-        .text-member { color: #d4a017; }
-        .strike-through { text-decoration: line-through; color: #999; font-weight: normal;}
+        .info-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px; border-radius: 12px; font-weight: 700; text-decoration: none; margin-bottom: 12px; transition: 0.3s; }
+        .btn-map { background: #4285F4; color: white; }
+        .btn-guide { background: var(--line); color: white; }
+        .btn-send { background: var(--line); color: white; border: none; padding: 18px; border-radius: 15px; font-weight: 800; width: 100%; cursor: pointer; font-size: 1.1rem; margin-top: 15px; }
 
-        .member-panel { background: #fff9e6; padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #ffeeba; }
-        .check-group { display: flex; align-items: center; gap: 12px; cursor: pointer; margin-bottom: 10px; }
-        .check-group input { width: 22px; height: 22px; accent-color: var(--line); }
+        .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        .social-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; padding: 12px; border-radius: 15px; background: #f8fafc; transition: 0.3s; }
+        .social-item i { font-size: 1.5rem; margin-bottom: 5px; }
+        .social-item span { font-size: 0.7rem; font-weight: 600; color: var(--dark); }
+        .social-item:hover { transform: translateY(-3px); background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
 
-        .result-box { background: var(--dark); color: white; padding: 20px; border-radius: 15px; text-align: center; margin-top: 10px; }
-        .summary-mini { font-size: 0.85rem; color: #aaa; margin-bottom: 5px; }
-        .price-big { font-size: 2.5rem; font-weight: bold; color: var(--primary); line-height: 1; }
-        
-        /* Payment Section */
-        .payment-area { text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px dashed #ddd; }
-        .qr-code { max-width: 250px; width: 100%; border-radius: 10px; border: 4px solid var(--purple); }
-        .payment-label { font-size: 0.9rem; color: var(--purple); font-weight: 600; margin-bottom: 10px; display: block; }
-
-        .btn-line { background: var(--line); color: white; text-decoration: none; padding: 15px; border-radius: 12px; font-weight: 600; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 15px; }
-        .grid-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .btn-link { background: #f0f0f0; color: #333; text-decoration: none; padding: 12px; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
-
-        /* Testimonial Section */
-        .testimonial-card { background: var(--white); padding: 20px; border-radius: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 15px; border-left: 5px solid var(--primary); }
-        .testimonial-text { font-style: italic; color: #555; margin-bottom: 10px; line-height: 1.6; }
-        .testimonial-author { font-weight: 600; color: var(--dark); }
-        .testimonial-stars { color: #FFD700; font-size: 0.9rem; margin-top: 5px; }
-
-        @media (max-width: 768px) { .reassurance-section { grid-template-columns: 1fr; } }
-        @media (max-width: 500px) { .grid-links { grid-template-columns: 1fr; } }
+        .review-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 15px; scrollbar-width: none; }
+        .review-slider::-webkit-scrollbar { display: none; }
+        .review-item { min-width: 100%; scroll-snap-align: center; background: #fdfbf7; padding: 20px; border-radius: 15px; border: 1px solid #edf2f7; }
+        .stars { color: var(--primary); margin-bottom: 5px; }
     </style>
 </head>
 <body>
 
+<div class="countdown-banner">
+    <div style="font-size: 0.8rem; color: var(--primary);">🔥 โปรโมชั่นรีบจอง หมดเขตในอีก 🔥</div>
+    <div class="timer-display">
+        <div class="timer-block"><span class="timer-num" id="days">00</span><span class="timer-unit">วัน</span></div>
+        <div class="timer-block"><span class="timer-num" id="hours">00</span><span class="timer-unit">ชม.</span></div>
+        <div class="timer-block"><span class="timer-num" id="minutes">00</span><span class="timer-unit">นาที</span></div>
+        <div class="timer-block"><span class="timer-num" id="seconds">00</span><span class="timer-unit">วิ</span></div>
+    </div>
+</div>
+
 <div class="container">
-    <div class="promo-banner">
-        <p>🔥 โปรโมชั่นสิ้นสุดในอีก 🔥</p>
-        <div class="timer" id="timer">
-            <span id="d">00</span> วัน <span id="h">00</span>:<span id="m">00</span>:<span id="s">00</span>
-        </div>
-    </div>
+    <div class="hero-mini"><h1>PK CLASS</h1></div>
 
-    <div class="reassurance-section">
-        <div class="reassurance-item">
-            <i class="fas fa-child"></i>
-            <h4>ไม่มีพื้นฐานก็เต้นได้</h4>
-            <p>เราพร้อมสอนตั้งแต่เริ่มต้น</p>
-        </div>
-        <div class="reassurance-item">
-            <i class="fas fa-users-line"></i>
-            <h4>ครูผู้สอนมืออาชีพ</h4>
-            <p>ดูแลใกล้ชิด ใส่ใจทุกขั้นตอน</p>
-        </div>
-        <div class="reassurance-item">
-            <i class="fas fa-calendar-alt"></i>
-            <h4>เลือกเวลาเรียนที่สะดวก</h4>
-            <p>Flexible schedule สำหรับคลาสส่วนตัว</p>
+    <div class="card">
+        <span class="step-badge">STEP 1</span>
+        <div class="card-title"><i class="fas fa-calendar-check" style="color:var(--primary)"></i> เลือกแพ็กเกจเรียน</div>
+        <select id="type" onchange="init(); calc();">
+            <option value="single">💃 แบบเดี่ยว (Private)</option>
+            <option value="duo">👯‍♀️ แบบคู่ (Duo)</option>
+            <option value="group">👯‍♀️ แบบกลุ่มจัดเอง (Max 6 คน)</option>
+            <option value="open">👯‍♀️ แบบกลุ่มเปิด (Open Class)</option>
+        </select>
+        <select id="course" onchange="calc()"></select>
+        <div class="price-level-container">
+            <div class="level-option" onclick="selectLevel(1)" id="opt1"><span>คอร์ส 1 (สมาชิก)</span><span class="level-price" id="p1">0.-</span></div>
+            <div class="level-option" onclick="selectLevel(2)" id="opt2"><span>คอร์ส 2 (สมาชิก)</span><span class="level-price" id="p2">0.-</span></div>
+            <div class="level-option" onclick="selectLevel(3)" id="opt3"><span class="badge-hot">ราคารีวิวคุ้มสุด!</span><span>คอร์ส 3 (รีวิว)</span><span class="level-price" id="p3">0.-</span></div>
         </div>
     </div>
 
     <div class="card">
-        <div class="card-title"><i class="fas fa-calculator"></i> คำนวณราคา & ชำระเงิน PK CLASS</div>
-        
-        <div class="calc-area">
-            <label style="font-size: 0.85rem; color: #666;">ประเภทคลาส / จำนวนชั่วโมง:</label>
-            <select id="type" onchange="init(); calc();">
-                <option value="single">เรียนเดี่ยว (Private)</option>
-                <option value="duo">เรียนคู่ (Duo)</option>
-                <option value="group">กลุ่มจัดเอง (Max 6)</option>
-                <option value="open">Open Class</option>
-            </select>
-            <select id="course" onchange="calc()"></select>
-
-            <table class="price-summary-table">
-                <tr>
-                    <td class="label">ราคาปกติ (บุคคลทั่วไป)</td>
-                    <td class="val strike-through" id="rawPrice">0.-</td> 
-                </tr>
-                <tr>
-                    <td class="label text-member">ราคาสมาชิก (เริ่มต้น)</td>
-                    <td class="val text-member" id="memberPrice">0.-</td>
-                </tr>
-                <tr>
-                    <td colspan="2" style="text-align: center; font-size: 0.8rem; color: #888; padding-top: 5px;">
-                        <i class="fas fa-star" style="color: gold;"></i> สมัครสมาชิก 100.- ครั้งเดียว ลดทันทีหลักพัน!
-                    </td>
-                </tr>
-            </table>
-
-            <div class="member-panel">
-                <label class="check-group">
-                    <input type="checkbox" id="isMember" onchange="toggleMember(); calc();">
-                    <span>ฉันเป็นสมาชิกอยู่แล้ว (รับราคาลด)</span>
-                </label>
-                
-                <div id="memberLevelGroup" style="display: none; margin-left: 32px; margin-bottom: 10px;">
-                    <select id="lv" onchange="calc()" style="margin-bottom: 5px;">
-                        <option value="0">สมาชิกคอร์สที่ 1</option>
-                        <option value="1">สมาชิกคอร์สที่ 2 (ลดเพิ่ม)</option>
-                        <option value="2">สมาชิกคอร์สที่ 3 (คุ้มที่สุด)</option>
-                    </select>
-                </div>
-
-                <label class="check-group" id="regisRow">
-                    <input type="checkbox" id="regisFee" onchange="calc()">
-                    <span>สมัครสมาชิกใหม่ <b>(+100฿)</b> เพื่อรับราคาลด</span>
-                </label>
-            </div>
-
-            <div id="pWrap" style="display:none;">
-                <label style="font-size: 0.85rem; color: #666;">จำนวนคนหาร:</label>
-                <input type="number" id="ppl" value="1" min="1" oninput="calc()">
-            </div>
+        <span class="step-badge">STEP 2</span>
+        <div class="card-title"><i class="fas fa-file-invoice-dollar" style="color:var(--sale)"></i> สรุปบิลค่าเรียน</div>
+        <div class="bill-summary">
+            <div class="bill-row"><span>ราคาคอร์สเรียน</span><span id="billCoursePrice">0.-</span></div>
+            <div class="bill-row"><span>ค่าสมัครสมาชิก</span><span>100.-</span></div>
+            <div class="bill-row bill-total"><span>ยอดโอนสุทธิ (รวมสมาชิก)</span><span id="billTotal">0.-</span></div>
         </div>
-
-        <div class="result-box">
-            <div id="summary" class="summary-mini">ยอดที่ต้องชำระ</div>
-            <span id="total" class="price-big">0.-</span>
-            <div id="avg" style="color: var(--line); margin-top: 5px; font-weight: 600;"></div>
-        </div>
-
-        <div class="payment-area">
-            <span class="payment-label"><i class="fas fa-qrcode"></i> สแกนชำระเงินผ่าน Thai QR Payment</span>
-            <img src="https://i.ibb.co/XrnPPr2G/image.png" alt="Payment QR Code" class="qr-code">
-            <p style="font-size: 0.75rem; color: #888; margin-top: 10px;">ชื่อบัญชี: พัชรกันย์ ศุภวัฒน์แสงประภา</p>
-        </div>
-
-        <a id="line" href="#" target="_blank" class="btn-line">
-            <i class="fab fa-line"></i> รับสิทธิ์ส่วนลดและเช็กคิวว่างทาง Line
-        </a>
+        <div class="result-box"><span id="totalBig" class="price-big">0.-</span></div>
     </div>
 
-    <div class="card testimonials-section">
-        <div class="card-title"><i class="fas fa-comment-dots"></i> เสียงตอบรับจากนักเรียนของเรา</div>
-        <div class="testimonial-card">
-            <p class="testimonial-text">"ไม่เคยคิดว่าจะเต้นได้ขนาดนี้มาก่อนเลยค่ะ ครูสอนดีมากๆ ใส่ใจทุกรายละเอียดจริงๆ ทำให้มั่นใจขึ้นเยอะเลย!"</p>
-            <div class="testimonial-author">น้องพลอย</div>
-            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+    <div class="card">
+        <span class="step-badge" style="background:#4285F4; color:white;">INFO</span>
+        <div class="card-title"><i class="fas fa-map-marked-alt" style="color:#4285F4"></i> ข้อมูลการเข้าเรียน</div>
+        <a href="https://goo.gl/maps/r72vp448n6t" target="_blank" class="info-btn btn-map"><i class="fas fa-location-arrow"></i> แผนที่ PK DANCE STUDIO</a>
+        <a href="https://linevoom.line.me/post/1166429842429777256" target="_blank" class="info-btn btn-guide"><i class="fas fa-play-circle"></i> คู่มือการเข้าคลาสเรียน</a>
+    </div>
+
+    <div class="card">
+        <span class="step-badge">STEP 3</span>
+        <div class="card-title"><i class="fas fa-university" style="color:var(--pp-blue)"></i> ชำระเงิน & แจ้งโอน</div>
+        <div style="background: linear-gradient(135deg, var(--pp-blue) 0%, #005696 100%); color: white; padding: 25px; border-radius: 20px; text-align: center;">
+            <small>พร้อมเพย์ (PromptPay)</small>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary); margin: 5px 0;">080-995-1413</div>
+            <div style="font-size: 0.9rem;">พัชรกันย์ ศุภวัฒน์แสงประภา</div>
         </div>
-        <div class="testimonial-card">
-            <p class="testimonial-text">"บรรยากาศการเรียนเป็นกันเองมากๆ สนุกทุกครั้งที่มาเรียน แถมได้เพื่อนใหม่ๆ อีกด้วยครับ คุ้มค่าเกินราคาจริงๆ"</p>
-            <div class="testimonial-author">คุณนนท์</div>
-            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <input type="text" id="senderName" placeholder="ระบุชื่อนักเรียน (เพื่อแจ้งโอน)" style="margin-top:20px;">
+        <button onclick="sendToLine()" class="btn-send"><i class="fab fa-line"></i> แจ้งโอนเงินที่ LINE @880ovrub</button>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><i class="fas fa-share-alt" style="color:var(--primary)"></i> Follow us ติดตาม PK CLASS</div>
+        <div class="social-grid">
+            <a href="https://www.youtube.com/@PKCLASSS" target="_blank" class="social-item">
+                <i class="fab fa-youtube" style="color: var(--yt);"></i><span>YouTube</span>
+            </a>
+            <a href="https://www.tiktok.com/@pk.class?_r=1&_t=ZS-93xZChNi0Bx" target="_blank" class="social-item">
+                <i class="fab fa-tiktok" style="color: var(--tt);"></i><span>TikTok</span>
+            </a>
+            <a href="https://lin.ee/RrAmFET" target="_blank" class="social-item">
+                <i class="fab fa-line" style="color: var(--line);"></i><span>Line</span>
+            </a>
+            <a href="https://www.instagram.com/pk.class?igsh=MXNxY3k3Mmc5ZTYxcQ%3D%3D&utm_source=qr" target="_blank" class="social-item">
+                <i class="fab fa-instagram" style="color: var(--ig);"></i><span>Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/share/1C6TpTfVNf/?mibextid=wwXIfr" target="_blank" class="social-item">
+                <i class="fab fa-facebook" style="color: var(--fb);"></i><span>Facebook</span>
+            </a>
         </div>
     </div>
 
     <div class="card">
-        <div class="grid-links">
-            <a href="https://linevoom.line.me/user/_daaFu5X8D2lTjzpEI-ozKsb-IcR75Mc7VWadjak" target="_blank" class="btn-link"><i class="fas fa-play"></i> วิดีโอตัวอย่าง</a>
-            <a href="https://linevoom.line.me/post/1164996317627634610" target="_blank" class="btn-link"><i class="fas fa-map"></i> แผนที่</a>
+        <div class="card-title"><i class="fas fa-star" style="color:var(--primary)"></i> รีวิวนักเรียน</div>
+        <div class="review-slider">
+            <div class="review-item">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p style="font-style:italic; font-size: 0.9rem;">"ครูแพทสอนดีมากค่ะ ไม่มีพื้นฐานก็เต้นตามได้ทัน!"</p>
+                <div style="text-align: right; font-weight: 600; margin-top: 5px; font-size: 0.8rem;">- คุณแอน</div>
+            </div>
+            <div class="review-item">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p style="font-style:italic; font-size: 0.9rem;">"คลาสสนุกมาก ได้ท่าเต้นสวยๆ ไปอวดเพื่อนแน่นอน!"</p>
+                <div style="text-align: right; font-weight: 600; margin-top: 5px; font-size: 0.8rem;">- คุณมิกิ</div>
+            </div>
         </div>
     </div>
 </div>
 
 <script>
-    const db = {
-        single: { m: 1, c: [
-            { l: "1 ชม.", p: [1500, 1349, 1349, 1349] },
-            { l: "10 ชม.", p: [13500, 12749, 11999, 11249] }, 
-            { l: "12 ชม.", p: [16200, 14399, 13499, 12599] }
-        ]},
-        duo: { m: 2, c: [
-            { l: "1 ชม.", p: [2000, 1799, 1799, 1799] }, 
-            { l: "10 ชม.", p: [18000, 16999, 15999, 14999] }, 
-            { l: "12 ชม.", p: [21600, 19199, 17999, 16799] }
-        ]},
-        group: { m: 6, c: [
-            { l: "1 ชม.", p: [3000, 2699, 2699, 2699] }, 
-            { l: "10 ชม.", p: [27000, 25499, 23999, 22499] }, 
-            { l: "12 ชม.", p: [32400, 28799, 26999, 25199] }
-        ]},
-        open: { m: 1, c: [
-            { l: "1 ชม.", p: [1000, 899, 849, 799] }, 
-            { l: "8 ชม.", p: [8000, 7199, 6799, 6399] }, 
-            { l: "12 ชม.", p: [12000, 10199, 9599, 8999] }
-        ]}
-    };
-
-    function toggleMember() {
-        const isMember = document.getElementById('isMember').checked;
-        document.getElementById('memberLevelGroup').style.display = isMember ? 'block' : 'none';
-        document.getElementById('regisRow').style.display = isMember ? 'none' : 'flex';
-        if(isMember) document.getElementById('regisFee').checked = false;
-    }
-
-    function init() {
-        const t = document.getElementById('type').value;
-        const s = document.getElementById('course');
-        s.innerHTML = '';
-        db[t].c.forEach((x, i) => s.add(new Option(x.l, i)));
-        document.getElementById('pWrap').style.display = db[t].m > 1 ? 'block' : 'none';
-        document.getElementById('ppl').value = db[t].m;
-    }
-
-    function calc() {
-        const t = document.getElementById('type').value;
-        const ci = document.getElementById('course').value;
-        const isM = document.getElementById('isMember').checked;
-        const reg = document.getElementById('regisFee').checked;
-        const lv = parseInt(document.getElementById('lv').value);
-        const p = parseInt(document.getElementById('ppl').value) || 1;
-
-        const raw = db[t].c[ci].p[0];
-        const memMin = db[t].c[ci].p[1];
-        document.getElementById('rawPrice').innerText = raw.toLocaleString() + ".-";
-        document.getElementById('memberPrice').innerText = memMin.toLocaleString() + ".-";
-
-        let finalPrice = 0;
-        let label = "";
-
-        if (isM) {
-            finalPrice = db[t].c[ci].p[lv + 1];
-            label = "ราคาสมาชิกพิเศษ";
-        } else if (reg) {
-            finalPrice = db[t].c[ci].p[1] + 100;
-            label = "ราคาสมาชิกใหม่ (+ค่าสมัคร)";
-        } else {
-            finalPrice = raw; 
-            label = "ราคาปกติบุคคลทั่วไป";
-        }
-
-        document.getElementById('total').innerText = finalPrice.toLocaleString() + ".-";
-        document.getElementById('avg').innerText = p > 1 ? `ตกคนละ ${(Math.floor(finalPrice/p)).toLocaleString()}.-` : "";
-        
-        const courseName = db[t].c[ci].l;
-        const priceDisplay = finalPrice.toLocaleString();
-        document.getElementById('line').href = `https://line.me/R/oaMessage/@880ovrub/?สนใจรับสิทธิ์ส่วนลดคลาส ${courseName} และเช็กคิวว่างครับ%0A%0Aยอดรวม: ${priceDisplay}.-`;
-    }
-
-    const endDate = new Date("March 31, 2026 23:59:59").getTime();
+    const targetDate = new Date("March 31, 2026 23:59:59").getTime();
     setInterval(() => {
         const now = new Date().getTime();
-        const diff = endDate - now;
-        if(diff < 0) return;
-        document.getElementById("d").innerText = Math.floor(diff / 864e5);
-        document.getElementById("h").innerText = Math.floor((diff % 864e5) / 36e5).toString().padStart(2,'0');
-        document.getElementById("m").innerText = Math.floor((diff % 36e5) / 6e4).toString().padStart(2,'0');
-        document.getElementById("s").innerText = Math.floor((diff % 6e4) / 1000).toString().padStart(2,'0');
+        const dist = targetDate - now;
+        if (dist < 0) return;
+        document.getElementById("days").innerText = Math.floor(dist / 86400000).toString().padStart(2, '0');
+        document.getElementById("hours").innerText = Math.floor((dist % 86400000) / 3600000).toString().padStart(2, '0');
+        document.getElementById("minutes").innerText = Math.floor((dist % 3600000) / 60000).toString().padStart(2, '0');
+        document.getElementById("seconds").innerText = Math.floor((dist % 60000) / 1000).toString().padStart(2, '0');
     }, 1000);
 
+    const db = {
+        single: { c: [{ l: "1 ชม. (+แถม 30 นาที)", p: [1349, 1349, 1349] },{ l: "10 ชม. (10 ครั้ง)", p: [12749, 11999, 11249] },{ l: "12 ชม. (8 ครั้ง)", p: [14399, 13499, 12599] }] },
+        duo: { c: [{ l: "1 ชม. (+แถม 30 นาที)", p: [1799, 1799, 1799] },{ l: "10 ชม. (10 ครั้ง)", p: [16999, 15999, 14999] },{ l: "12 ชม. (8 ครั้ง)", p: [19199, 17999, 16799] }] },
+        group: { c: [{ l: "1 ชม. (+แถม 30 นาที)", p: [2699, 2699, 2699] },{ l: "10 ชม. (10 ครั้ง)", p: [25499, 23999, 22499] },{ l: "12 ชม. (8 ครั้ง)", p: [28799, 26999, 25199] }] },
+        open: { c: [{ l: "1 ชม. (+แถม 30 นาที)", p: [899, 849, 799] },{ l: "8 ชม. (8 ครั้ง)", p: [7199, 6799, 6399] },{ l: "12 ชม. (12 ครั้ง)", p: [10199, 9599, 8999] },{ l: "15 ชม. (ครั้งละ 1.30 ชม.)", p: [11999, 11249, 10499] }] }
+    };
+
+    let selectedLv = 3; 
+    function selectLevel(lv) { selectedLv = lv; calc(); }
+    function init() {
+        const t = document.getElementById('type').value;
+        const s = document.getElementById('course'); s.innerHTML = '';
+        db[t].c.forEach((x, i) => s.add(new Option(x.l, i)));
+    }
+    function calc() {
+        const t = document.getElementById('type').value, ci = document.getElementById('course').value;
+        const prices = db[t].c[ci].p;
+        document.getElementById('p1').innerText = prices[0].toLocaleString() + ".-";
+        document.getElementById('p2').innerText = prices[1].toLocaleString() + ".-";
+        document.getElementById('p3').innerText = prices[2].toLocaleString() + ".-";
+        [1, 2, 3].forEach(i => document.getElementById(`opt${i}`).classList.toggle('active', i === selectedLv));
+        let coursePrice = prices[selectedLv-1];
+        let final = coursePrice + 100;
+        document.getElementById('billCoursePrice').innerText = coursePrice.toLocaleString() + ".-";
+        document.getElementById('billTotal').innerText = final.toLocaleString() + ".-";
+        document.getElementById('totalBig').innerText = final.toLocaleString() + ".-";
+    }
+    function sendToLine() {
+        const name = document.getElementById('senderName').value;
+        if(!name) { alert("กรุณาระบุชื่อนักเรียนก่อนนะคะ 😊"); return; }
+        const total = document.getElementById('totalBig').innerText;
+        const type = document.getElementById('type').selectedOptions[0].text;
+        const course = document.getElementById('course').selectedOptions[0].text;
+        const msg = `📍 แจ้งโอนเงิน PK CLASS\n👤 ชื่อ: ${name}\n💃 รูปแบบ: ${type}\n📚 แพ็กเกจ: ${course}\n💰 ยอดโอน: ${total} (รวมสมาชิกแล้ว)`;
+        window.open(`https://line.me/R/oaMessage/@880ovrub/?${encodeURIComponent(msg)}`, '_blank');
+    }
     init(); calc();
 </script>
-
 </body>
 </html>
